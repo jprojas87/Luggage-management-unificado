@@ -13,6 +13,16 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Scanner;
 
+/**
+ * La clase {@code InterfazGestorEquipaje} representa la capa de interacción
+ * con el usuario para gestionar el flujo de equipajes en el sistema.
+ * <p>
+ * Se encarga de registrar equipajes manualmente o desde archivos JSON,
+ * procesarlos hacia bodegas intermedias, asignarlos a vuelos, y finalmente
+ * desembarcarlos en el destino correspondiente. Además, permite mostrar
+ * estadísticas y listas de pasajeros.
+ * </p>
+ */
 public class InterfazGestorEquipaje {
 
     private final ColaGeneral colaGeneral;
@@ -20,6 +30,10 @@ public class InterfazGestorEquipaje {
     private final Bodega[] bodegas;
     private final BodegaAvion[] bodegasAvion;
 
+    /**
+     * Crea una nueva instancia de la interfaz de gestión de equipaje.
+     * @param sc {@link Scanner} se usa para recibir los inputs del usuario.
+     */
     public InterfazGestorEquipaje(Scanner sc) {
         this.colaGeneral = new ColaGeneral();
         this.scanner = sc;
@@ -27,7 +41,14 @@ public class InterfazGestorEquipaje {
         this.bodegasAvion = ColeccionBodegas.obtenerBodegasDeAviones();
     }
 
-        public Equipaje obtenerEquipaje() {
+    /**
+     * Solicita al usuario la información necesaria para crear un nuevo
+     * objeto {@link Equipaje}. Incluye nombre del pasajero, destino,
+     * categoría de tiquete y peso del equipaje.
+     * @return un objeto {@link Equipaje} si los datos son válidos,
+     *         o {@code null} si alguno de los datos es inválido.
+     */
+    public Equipaje obtenerEquipaje() {
         System.out.print("Nombre del pasajero: ");
         String nombrePasajero = scanner.nextLine();
 
@@ -69,6 +90,13 @@ public class InterfazGestorEquipaje {
         return new Equipaje(nombrePasajero, destino, categoriaTiquete, peso);
     }
 
+    /**
+     * Registra un equipaje en la cola general tras solicitar los datos
+     * al usuario mediante {@link #obtenerEquipaje()}.
+     * <p>
+     * Si la información ingresada no es válida, el registro no se completa.
+     * </p>
+     */
     public void registrarEquipaje() {
         Equipaje equipaje = obtenerEquipaje();
 
@@ -81,6 +109,17 @@ public class InterfazGestorEquipaje {
         System.out.println("El equipaje se registró con éxito.");
     }
 
+    /**
+     * Registra múltiples equipajes cargándolos desde un archivo JSON.
+     * <p>
+     * Los archivos válidos son:
+     * <ul>
+     *   <li>{@code luggage_500.json}</li>
+     *   <li>{@code luggage_700.json}</li>
+     *   <li>{@code luggage_1000.json}</li>
+     * </ul>
+     * </p>
+     */
     public void registrarMultiplesEquipajes() {
         System.out.print("Elige la cantidad de equipajes a registrar (300, 500, 700, 1000): ");
         String opcion = scanner.nextLine().trim();
@@ -108,7 +147,13 @@ public class InterfazGestorEquipaje {
         System.out.println("Cantidad antes: " + cantidadAntes + " | Ahora: " + cantidadDespues + "\n");
     }
 
-
+    /**
+     * Procesa los equipajes de la cola general y los envía a las
+     * bodegas intermedias según su destino.
+     * <p>
+     * Si la cola está vacía, muestra un mensaje informativo.
+     * </p>
+     */
     public void procesarEquipajes() {
         if (colaGeneral.estaVacia()) {
             System.out.println("No hay equipajes en la cola general.");
@@ -120,6 +165,15 @@ public class InterfazGestorEquipaje {
         System.out.println("Los equipajes fueron procesados y enviados a sus bodegas correctamente.");
     }
 
+    /**
+     * Simula el abordaje de los equipajes desde las bodegas de entrada
+     * hacia las bodegas de los aviones, validando primero que existan
+     * equipajes disponibles.
+     * <p>
+     * También muestra un resumen de los equipajes no abordados y
+     * la cantidad de equipajes cargados por vuelo.
+     * </p>
+     */
     public void abordarVuelo() {
         if (!Avion.verificarEquipajesParaAbordar(bodegas)) {
             System.out.println("No hay equipajes en las bodegas para abordar el vuelo.");
@@ -143,6 +197,14 @@ public class InterfazGestorEquipaje {
         }
     }
 
+    /**
+     * Desembarca los equipajes de los vuelos, simulando que los
+     * pasajeros han llegado a su destino.
+     * <p>
+     * Si no hay equipajes en los vuelos, muestra un mensaje con la
+     * secuencia de pasos que debe seguir el usuario.
+     * </p>
+     */
     public void desembarcarVuelo() {
         boolean vuelosVacios = true;
         for (BodegaAvion vuelo : bodegasAvion) {
@@ -170,10 +232,19 @@ public class InterfazGestorEquipaje {
         System.out.println("\n✅ Todos los vuelos han desembarcado. Los pasajeros han llegado a su destino correspondiente.\n");
     }
 
+    /**
+     * Muestra la lista de pasajeros por vuelo (pila) utilizando
+     * {@link Estadisticas#mostrarListaDePasajeros(BodegaAvion[])}.
+     */
     public void mostrarListaPasajeros() {
         Estadisticas.mostrarListaDePasajeros(bodegasAvion);
     }
 
+    /**
+     * Muestra estadísticas de cada vuelo, incluyendo cantidad de
+     * pasajeros y peso total de equipajes, utilizando
+     * {@link Estadisticas#mostrarEstadisticas(BodegaAvion[])}.
+     */
     public void mostrarEstadisticas() {
         Estadisticas.mostrarEstadisticas(bodegasAvion);
     }

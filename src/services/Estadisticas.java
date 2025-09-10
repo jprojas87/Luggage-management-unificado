@@ -3,6 +3,19 @@ package services;
 import domain.BodegaAvion;
 import domain.Equipaje;
 
+/**
+ * La clase {@code Estadisticas} proporciona métodos utilitarios
+ * para mostrar información relacionada con los vuelos y sus equipajes.
+ * <p>
+ * Esta clase no necesita instanciarse, ya que todos sus métodos son estáticos.
+ * </p>
+ *
+ * Sus funcionalidades incluyen:
+ * <ul>
+ *     <li>Mostrar un resumen de estadísticas de cada vuelo (cantidad de pasajeros y peso total).</li>
+ *     <li>Listar los pasajeros y su información de equipaje en cada vuelo.</li>
+ * </ul>
+ */
 public class Estadisticas {
 
     /**

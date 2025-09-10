@@ -54,7 +54,20 @@ public class Avion {
         return false;
     }
 
-
+    /**
+     * Verifica que cada vuelo tenga al menos una cantidad mínima de equipajes.
+     * <p>
+     * Recorre todas las instancias de {@link BodegaAvion} proporcionadas y
+     * comprueba que el tamaño de cada una cumpla con el valor mínimo requerido.
+     * Si algún vuelo no cumple, se muestra un mensaje en consola indicando el
+     * destino, el mínimo esperado y la cantidad actual.
+     * </p>
+     * @param vuelos un arreglo de {@link BodegaAvion} que representa los vuelos a evaluar.
+     *  *               Puede ser {@code null}.
+     * @param minimo la cantidad mínima de equipajes que debe tener cada vuelo.
+     * @return {@code true} si todos los vuelos cumplen con el mínimo;
+     *         {@code false} si al menos uno no lo cumple o si {@code vuelos} es {@code null}.
+     */
     public static boolean verificarMinimoPorVuelo(BodegaAvion[] vuelos, int minimo) {
         if (vuelos == null) return false;
 

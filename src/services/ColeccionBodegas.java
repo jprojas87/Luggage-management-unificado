@@ -5,11 +5,13 @@ import domain.BodegaAvion;
 import util.Constantes;
 
 /**
- * Clase utilitaria para crear colecciones de bodegas y bodegas de aviones.
+ * Clase utilitaria para crear colecciones de bodegas y bodegas de aviones (pilas).
  */
 public final class ColeccionBodegas {
 
-    // Constructor privado para evitar instanciación
+    /**
+     * Constructor privado para evitar instanciación.
+     */
     private ColeccionBodegas() {
     }
 
